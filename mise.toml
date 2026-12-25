@@ -6,7 +6,7 @@ terraform = "latest"
 [tasks.lint]
 description = "Lint workflows, scripts and repos configuration"
 depends = ["repos:lint"]
-run = ["jactionlint", "shellcheck scripts/*.sh"]
+run = ["arbitre", "shellcheck scripts/*.sh"]
 
 [tasks."repos:init"]
 description = "Initialise repos state"
