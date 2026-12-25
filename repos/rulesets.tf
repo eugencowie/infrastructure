@@ -6,13 +6,10 @@ resource "github_repository_ruleset" "this" {
   target      = "branch"
   enforcement = "active"
 
-  dynamic "bypass_actors" {
-    for_each = try(each.value.admin_bypass, false) ? [1] : []
-    content {
-      actor_id    = 5 # Repository admin
-      actor_type  = "RepositoryRole"
-      bypass_mode = "pull_request"
-    }
+  bypass_actors {
+    actor_id    = 5 # Repository admin
+    actor_type  = "RepositoryRole"
+    bypass_mode = "pull_request"
   }
 
   conditions {

@@ -37,7 +37,6 @@ locals {
       homepage_url           = "https://axodotdev.github.io/oranda"
       merge_method           = "squash"
       required_status_checks = ["fmt", "clippy", "docs", "test (ubuntu-latest)", "test (windows-latest)", "test (macos-latest)", "plan"]
-      admin_bypass           = true
     }
   }
 
