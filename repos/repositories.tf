@@ -31,6 +31,12 @@ locals {
       merge_method           = "squash"
       required_status_checks = ["Check (macos-latest)", "Check (ubuntu-latest)", "Check (windows-latest)"]
     }
+
+    oranda = {
+      description  = "🎁 generate beautiful landing pages for your developer tools"
+      homepage_url = "https://axodotdev.github.io/oranda"
+      merge_method = "squash"
+    }
   }
 
   merge_methods = { for name, repo in local.repositories : name => try(repo.merge_method, "merge") }
