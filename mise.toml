@@ -1,5 +1,5 @@
 [tools]
-jactionlint = "latest"
+arbitre = "latest"
 shellcheck = "latest"
 terraform = "latest"
 
