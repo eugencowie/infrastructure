@@ -6,6 +6,12 @@ resource "github_repository_ruleset" "this" {
   target      = "branch"
   enforcement = "active"
 
+  bypass_actors {
+    actor_id    = 5 # Repository admin
+    actor_type  = "RepositoryRole"
+    bypass_mode = "pull_request"
+  }
+
   conditions {
     ref_name {
       include = ["~DEFAULT_BRANCH"]
