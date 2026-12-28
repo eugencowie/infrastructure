@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: Install tools
-        uses: jdx/mise-action@v5.7.0
+        uses: jdx/mise-action@v5.7.1
 
       - name: Lint
         run: mise run lint
