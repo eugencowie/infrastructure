@@ -9,4 +9,8 @@ resource "github_actions_secret" "renovate_token" {
 
   secret_name = "RENOVATE_TOKEN"
   value       = var.renovate_token
+
+  lifecycle {
+    destroy = false
+  }
 }
