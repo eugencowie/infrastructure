@@ -40,4 +40,8 @@ resource "github_repository_ruleset" "this" {
       }
     }
   }
+
+  lifecycle {
+    destroy = false
+  }
 }

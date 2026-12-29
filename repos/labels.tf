@@ -25,4 +25,8 @@ resource "github_issue_labels" "this" {
       color       = label.value.color
     }
   }
+
+  lifecycle {
+    destroy = false
+  }
 }

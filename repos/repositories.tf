@@ -51,6 +51,7 @@ resource "github_repository" "this" {
   homepage_url = try(each.value.homepage_url, null)
   visibility   = "public"
 
+  # Fallback: archive rather than delete if this whole block, and its destroy = false, is removed
   archive_on_destroy = true
 
   has_issues   = true
@@ -65,4 +66,9 @@ resource "github_repository" "this" {
 
   squash_merge_commit_title   = local.merge_methods[each.key] == "squash" ? "PR_TITLE" : null
   squash_merge_commit_message = local.merge_methods[each.key] == "squash" ? "COMMIT_MESSAGES" : null
+
+  # Removing a repository from local.repositories only stops managing it
+  lifecycle {
+    destroy = false
+  }
 }
